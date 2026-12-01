@@ -72,7 +72,7 @@
     "@types/react-dom": "19.3.0",
     "dom-to-pptx": "2.1.2",
     "typescript": "7.0.2",
-    "vitest": "5.0.5"
+    "vitest": "5.1.2"
   },
   "overrides": {
     "image-size": "2.0.4"
