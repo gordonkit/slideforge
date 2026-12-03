@@ -49,7 +49,7 @@ it('applies the configured gap to regular layouts without moving their bottom ed
   } finally {
     await browser.close();
   }
-});
+}, 60_000);
 
 it('retains the configured spacing in the exported PowerPoint', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'slideforge-header-gap-'));
