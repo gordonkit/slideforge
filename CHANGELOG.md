@@ -25,6 +25,7 @@ All notable changes to this project will be documented in this file. The format 
 ### Fixed
 
 - The `hub` lines no longer leave a notch where the first and last stubs meet the vertical line.
+- Recognising an SVG image no longer takes exponential time on a file made of repeated XML comments.
 - The documentation site is also available in Australian English (`/en-AU/`), matching
   gordonkit.com. It is the English text with a few Australian spellings, derived when the site
   is built, so there is no second copy of the content to keep in step.

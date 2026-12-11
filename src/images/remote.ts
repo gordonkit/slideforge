@@ -105,7 +105,7 @@ export function sniffImageType(data: Uint8Array): string | undefined {
   if (ascii(0, 4) === 'RIFF' && ascii(8, 12) === 'WEBP') return 'image/webp';
   if (ascii(4, 8) === 'ftyp' && ['avif', 'avis'].includes(ascii(8, 12))) return 'image/avif';
   const head = new TextDecoder().decode(data.subarray(0, 4096)).replace(/^﻿/, '').trimStart().toLowerCase();
-  if (/^(?:<\?xml[^>]*>\s*|<!--[\s\S]*?-->\s*|<!doctype svg[^>]*>\s*)*<svg[\s>]/.test(head)) return 'image/svg+xml';
+  if (/^(?:<\?xml[^>]*>\s*|<!--(?:(?!-->)[\s\S])*-->\s*|<!doctype svg[^>]*>\s*)*<svg[\s>]/.test(head)) return 'image/svg+xml';
   return undefined;
 }
 

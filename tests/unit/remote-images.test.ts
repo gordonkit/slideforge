@@ -113,6 +113,9 @@ describe('RemoteImageFetcher', () => {
     expect(sniffImageType(Buffer.from(svg))).toBe('image/svg+xml');
     expect(sniffImageType(Buffer.from([0xff, 0xd8, 0xff, 0xe0]))).toBe('image/jpeg');
     expect(sniffImageType(Buffer.from('<!doctype html><svg></svg>'))).toBeUndefined();
+    expect(sniffImageType(Buffer.from('<!-- a --> <!-- b --><svg></svg>'))).toBe('image/svg+xml');
+    // A backtracking comment pattern takes exponential time on repeated comments with no <svg>.
+    expect(sniffImageType(Buffer.from(`<!--${'--><!--'.repeat(500)}`))).toBeUndefined();
     expect(sharePageHint('https://drive.google.com/file/d/1ejwl1pVpwBDatGxjyMkG06ZXbJ_X-SCj/view?usp=sharing'))
       .toContain('https://lh3.googleusercontent.com/d/1ejwl1pVpwBDatGxjyMkG06ZXbJ_X-SCj');
     expect(sharePageHint('https://1drv.ms/i/s!abc')).toContain('OneDrive');
